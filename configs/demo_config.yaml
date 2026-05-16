@@ -1,0 +1,31 @@
+# MedCausalX Demo Configuration
+# Minimal config for quick testing with small dataset
+
+# Training parameters
+num_epochs: 1
+batch_size: 1
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-6
+weight_decay: 5.0e-5
+
+# Reduced for demo
+max_steps: 100
+logging_steps: 5
+save_steps: 50
+eval_steps: 50
+
+# Causal weights
+causal_weight: 0.5
+anatomical_weight: 0.2
+pathological_weight: 0.2
+diagnostic_weight: 0.1
+
+# Data
+factual_ratio: 0.25
+
+# Logging
+use_wandb: false
+run_name: "demo"
+
+# No DeepSpeed for demo
+deepspeed_config: null
