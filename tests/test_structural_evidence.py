@@ -30,3 +30,10 @@ class EvidenceTests(unittest.TestCase):
     def test_scale(self):
         self.report['physical_scale_mm_per_pixel'] = -1
         with self.assertRaises(ValueError): validate_report(self.report)
+    def test_nde_measurements(self):
+        self.report['nde_measurements'] = {'half_cell_potential_mv': -380, 'delamination_detected': True}
+        self.assertEqual(validate_report(self.report)['nde_measurements']['half_cell_potential_mv'], -380)
+        self.report['nde_measurements'] = {'bad': float('nan')}
+        with self.assertRaises(ValueError): validate_report(self.report)
+        self.report['nde_measurements'] = ['not', 'a', 'dict']
+        with self.assertRaises(ValueError): validate_report(self.report)

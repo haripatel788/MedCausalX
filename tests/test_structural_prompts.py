@@ -50,3 +50,11 @@ class PromptTests(unittest.TestCase):
         original = copy.deepcopy(self.report)
         build_prompt(self.report)
         self.assertEqual(self.report, original)
+
+    def test_ablation_modes(self):
+        p_only = self.payload(build_prompt(self.report, ablation='prompt_only'))
+        self.assertNotIn('damage', p_only['evidence'])
+        img_only = self.payload(build_prompt(self.report, ablation='image_only'))
+        self.assertNotIn('evidence', img_only)
+        with self.assertRaises(ValueError):
+            build_prompt(self.report, ablation='invalid')

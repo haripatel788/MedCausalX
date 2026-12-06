@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from research.checkpoint_loader import checkpoint_plan, load_structural_model
 from research.structural_evidence import validate_report
+from research.structural_prompts import ABLATION_MODES
 from research.structural_inference import run_structural_inference
 from research.evaluation import summarize_results
 
@@ -17,6 +18,7 @@ def main():
     p.add_argument('--model-name')
     p.add_argument('--limit', type=int, default=5)
     p.add_argument('--max-new-tokens', type=int, default=2048)
+    p.add_argument('--ablation', choices=ABLATION_MODES, default='metrics_and_prompt')
     p.add_argument('--dry-run', action='store_true')
     a = p.parse_args()
     if a.limit < 1 or a.max_new_tokens < 1:
@@ -38,13 +40,13 @@ def main():
         print(json.dumps({'plan': plan, 'cases': len(cases)}, indent=2))
         return
     a.output.mkdir(parents=True, exist_ok=False)
-    (a.output / 'provenance.json').write_text(json.dumps(dict(plan, manifest=str(a.manifest.resolve()), limit=a.limit, max_new_tokens=a.max_new_tokens), indent=2))
+    (a.output / 'provenance.json').write_text(json.dumps(dict(plan, manifest=str(a.manifest.resolve()), limit=a.limit, max_new_tokens=a.max_new_tokens, ablation=a.ablation), indent=2))
     model = load_structural_model(a.mode, a.checkpoint, a.model_name)
     records = []
     with (a.output / 'results.jsonl').open('x') as stream:
         for image, report in cases:
             try:
-                record = run_structural_inference(model, image, report, max_new_tokens=a.max_new_tokens)
+                record = run_structural_inference(model, image, report, max_new_tokens=a.max_new_tokens, ablation=a.ablation)
             except Exception as exc:
                 record = {'image_id': report['image_id'], 'runtime_error': f'{type(exc).__name__}: {exc}'}
             records.append(record)

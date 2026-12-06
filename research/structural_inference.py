@@ -3,9 +3,9 @@ from .structural_prompts import build_prompt, DEFAULT_QUERY
 from .structural_response import parse_response
 
 
-def run_structural_inference(model, image, report, query=DEFAULT_QUERY, max_new_tokens=2048):
+def run_structural_inference(model, image, report, query=DEFAULT_QUERY, max_new_tokens=2048, ablation='metrics_and_prompt'):
     """Generate and validate a response; preserve invalid raw outputs for evaluation."""
-    prompt = build_prompt(report, query)
+    prompt = build_prompt(report, query, ablation=ablation)
     if type(max_new_tokens) is not int or max_new_tokens <= 0:
         raise ValueError('max_new_tokens must be a positive integer')
     if image is None:

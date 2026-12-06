@@ -42,8 +42,18 @@ def validate_report(report):
     context = {key: report.get(key) for key in CONTEXT}
     scale = context['physical_scale_mm_per_pixel']
     require(scale is None or (number(scale) and scale>0), 'Invalid physical scale')
+    nde = report.get('nde_measurements')
+    if nde is not None:
+        require(isinstance(nde, dict), 'nde_measurements must be an object or null')
+        for k, v in nde.items():
+            require(isinstance(k, str) and bool(k.strip()), 'Invalid NDE measurement key')
+            if type(v) in (int, float):
+                require(math.isfinite(v), f'Non-finite NDE value for {k}')
+            elif type(v) is not bool and not isinstance(v, str):
+                raise ValueError(f'Unsupported NDE value type for {k}')
     return {'image_id': report['image_id'], 'score_representation': report['score_representation'],
             'damage': dict(d), 'engineering_context': context,
+            'nde_measurements': dict(nde) if nde is not None else None,
             'missing_context': [key for key,value in context.items() if value is None],
             'limitations': ['Segmentation predictions are not verified observations.',
                             'Per-image normalized scores are not calibrated probabilities.',
