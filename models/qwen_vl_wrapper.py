@@ -4,7 +4,7 @@ Provides unified interface for vision-language processing.
 """
 
 import torch
-from transformers import Qwen2_5VLForConditionalGeneration, AutoProcessor
+from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
 from typing import Dict, List, Optional, Union
 from PIL import Image
 import numpy as np

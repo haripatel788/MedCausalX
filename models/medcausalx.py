@@ -5,7 +5,7 @@ Built on Qwen2.5-VL-32B with adaptive causal reasoning.
 
 import torch
 import torch.nn as nn
-from transformers import Qwen2_5VLForConditionalGeneration, AutoProcessor
+from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
 from peft import LoraConfig, get_peft_model, TaskType
 from typing import Dict, Optional, Union, List
 from PIL import Image
@@ -34,7 +34,7 @@ class MedCausalX(nn.Module):
         super().__init__()
 
         # Load base Qwen2.5-VL model
-        self.base_model = Qwen2_5VLForConditionalGeneration.from_pretrained(
+        self.base_model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
             model_name,
             torch_dtype=torch.bfloat16,
             device_map=device_map,

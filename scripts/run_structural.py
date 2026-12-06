@@ -30,7 +30,7 @@ def main():
         image = a.manifest.parent / row['image']
         report = json.loads((a.manifest.parent / row['report']).read_text())
         validate_report(report)
-        if not image.is_file() or image.name != report['image_id'] or report['image_id'] in seen:
+        if not image.is_file() or report['image_id'] not in (image.name, image.stem) or report['image_id'] in seen:
             p.error('missing image, image ID mismatch or duplicate image ID')
         seen.add(report['image_id'])
         cases.append((image, report))

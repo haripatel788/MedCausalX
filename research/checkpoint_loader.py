@@ -33,11 +33,11 @@ def load_structural_model(mode, checkpoint=None, model_name=None):
     """GPU-only loader; never silently fall back to the base model."""
     plan = checkpoint_plan(mode, checkpoint, model_name)
     import torch
-    from transformers import AutoProcessor, Qwen2_5VLForConditionalGeneration
+    from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA is required for this research loader')
     processor = AutoProcessor.from_pretrained(plan['checkpoint'] or plan['model_name'])
-    model = Qwen2_5VLForConditionalGeneration.from_pretrained(
+    model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         plan['model_name'], torch_dtype=torch.bfloat16, device_map='auto')
     if mode == 'adapter':
         from peft import PeftModel
